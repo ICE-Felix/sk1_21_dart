@@ -1,7 +1,7 @@
 # datecs_sk1_21
 
 [![pub package](https://img.shields.io/pub/v/datecs_sk1_21.svg)](https://pub.dev/packages/datecs_sk1_21)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)
 
 Complete Dart SDK for **Datecs SK1-21** fiscal thermal printer. Supports fiscal receipts, reports, PLU items, VAT rates, electronic journal, fiscal memory, and display control.
 
@@ -307,7 +307,7 @@ See the `doc/` folder for:
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) file.
+BSD 3-Clause License - see [LICENSE](LICENSE) file.
 
 ## Author
 

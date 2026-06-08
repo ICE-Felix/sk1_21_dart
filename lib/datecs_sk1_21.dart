@@ -23,13 +23,11 @@
 ///   driver.dispose();
 /// }
 /// ```
-library datecs_sk1_21;
-
-// Models
-export 'src/models/models.dart';
+library;
 
 // Driver abstract
 export 'src/datecs_driver.dart';
-
 // Driver implementation
 export 'src/datecs_dude_driver.dart';
+// Models
+export 'src/models/models.dart';

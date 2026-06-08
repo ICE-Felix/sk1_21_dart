@@ -722,7 +722,8 @@ Write-Output "DISCONNECTED"
   }
 
   @override
-  Future<DatecsResponse> printFiscalReportByZNumbers(int startZ, int endZ) async {
+  Future<DatecsResponse> printFiscalReportByZNumbers(
+      int startZ, int endZ) async {
     final result = await executeCommand(95, '$startZ\t$endZ\t');
     await executeCommand(45, '100\t');
     return result;
@@ -815,7 +816,8 @@ Write-Output "DISCONNECTED"
   }
 
   @override
-  Future<DatecsResponse> printPluReport({int startCode = 0, int endCode = 0}) async {
+  Future<DatecsResponse> printPluReport(
+      {int startCode = 0, int endCode = 0}) async {
     final result = await executeCommand(111, '$startCode\t$endCode\t');
     await executeCommand(45, '100\t');
     return result;
@@ -893,7 +895,7 @@ Write-Output "DISCONNECTED"
       firmwareVersion: parts.length > 2 ? parts[2] : '',
       codePage: parts.length > 3 ? parts[3] : '1251',
       distributor: parts.length > 4 ? parts[4] : 'Datecs',
-      isFiscalPrinter: parts.length > 5 ? parts[5] == '1' : true,
+      isFiscalPrinter: !(parts.length > 5) || parts[5] == '1',
     );
   }
 

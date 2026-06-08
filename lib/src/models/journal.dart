@@ -1,8 +1,34 @@
 /// Electronic journal models for Datecs SK1-21.
 /// Based on FP_Protocol_EN.pdf - Commands 124, 125, 128.
+library;
 
 /// Electronic journal information (Command 125 response).
 class JournalInfo {
+  /// Creates a [JournalInfo] with journal storage and record range details.
+  const JournalInfo({
+    this.totalRecords = 0,
+    this.firstRecordNumber = 0,
+    this.lastRecordNumber = 0,
+    this.firstRecordDate,
+    this.lastRecordDate,
+    this.usedSpaceKb = 0,
+    this.totalSpaceKb = 0,
+  });
+
+  /// Parse from command 125 response.
+  factory JournalInfo.fromResponse(String response) {
+    final parts = response.split('\t');
+    return JournalInfo(
+      totalRecords: parts.isNotEmpty ? int.tryParse(parts[0]) ?? 0 : 0,
+      firstRecordNumber: parts.length > 1 ? int.tryParse(parts[1]) ?? 0 : 0,
+      lastRecordNumber: parts.length > 2 ? int.tryParse(parts[2]) ?? 0 : 0,
+      firstRecordDate: parts.length > 3 ? _parseDate(parts[3]) : null,
+      lastRecordDate: parts.length > 4 ? _parseDate(parts[4]) : null,
+      usedSpaceKb: parts.length > 5 ? int.tryParse(parts[5]) ?? 0 : 0,
+      totalSpaceKb: parts.length > 6 ? int.tryParse(parts[6]) ?? 0 : 0,
+    );
+  }
+
   /// Total records in journal.
   final int totalRecords;
 
@@ -28,30 +54,6 @@ class JournalInfo {
   double get percentUsed =>
       totalSpaceKb > 0 ? (usedSpaceKb / totalSpaceKb) * 100 : 0.0;
 
-  const JournalInfo({
-    this.totalRecords = 0,
-    this.firstRecordNumber = 0,
-    this.lastRecordNumber = 0,
-    this.firstRecordDate,
-    this.lastRecordDate,
-    this.usedSpaceKb = 0,
-    this.totalSpaceKb = 0,
-  });
-
-  /// Parse from command 125 response.
-  factory JournalInfo.fromResponse(String response) {
-    final parts = response.split('\t');
-    return JournalInfo(
-      totalRecords: parts.isNotEmpty ? int.tryParse(parts[0]) ?? 0 : 0,
-      firstRecordNumber: parts.length > 1 ? int.tryParse(parts[1]) ?? 0 : 0,
-      lastRecordNumber: parts.length > 2 ? int.tryParse(parts[2]) ?? 0 : 0,
-      firstRecordDate: parts.length > 3 ? _parseDate(parts[3]) : null,
-      lastRecordDate: parts.length > 4 ? _parseDate(parts[4]) : null,
-      usedSpaceKb: parts.length > 5 ? int.tryParse(parts[5]) ?? 0 : 0,
-      totalSpaceKb: parts.length > 6 ? int.tryParse(parts[6]) ?? 0 : 0,
-    );
-  }
-
   static DateTime? _parseDate(String value) {
     if (value.isEmpty) return null;
     try {
@@ -74,21 +76,7 @@ class JournalInfo {
 
 /// Journal search result (Command 124 response).
 class JournalSearchResult {
-  /// Found record number.
-  final int recordNumber;
-
-  /// Record date.
-  final DateTime? date;
-
-  /// Record type.
-  final JournalRecordType type;
-
-  /// Receipt number (if applicable).
-  final int? receiptNumber;
-
-  /// Z-report number (if applicable).
-  final int? zReportNumber;
-
+  /// Creates a [JournalSearchResult] with the record's number, date, and type.
   const JournalSearchResult({
     this.recordNumber = 0,
     this.date,
@@ -110,6 +98,21 @@ class JournalSearchResult {
       zReportNumber: parts.length > 4 ? int.tryParse(parts[4]) : null,
     );
   }
+
+  /// Found record number.
+  final int recordNumber;
+
+  /// Record date.
+  final DateTime? date;
+
+  /// Record type.
+  final JournalRecordType type;
+
+  /// Receipt number (if applicable).
+  final int? receiptNumber;
+
+  /// Z-report number (if applicable).
+  final int? zReportNumber;
 
   static DateTime? _parseDateTime(String value) {
     if (value.isEmpty) return null;
@@ -176,9 +179,14 @@ enum JournalRecordType {
   /// Service operation.
   service('S', 'Service');
 
-  final String code;
-  final String description;
+  /// Creates a [JournalRecordType] with its single-character [code] and human-readable [description].
   const JournalRecordType(this.code, this.description);
+
+  /// Single-character code used in Command 124 response to identify the record type.
+  final String code;
+
+  /// Human-readable description of the record type.
+  final String description;
 
   /// Parse from code string.
   static JournalRecordType fromCode(String code) {
@@ -191,6 +199,17 @@ enum JournalRecordType {
 
 /// XML export configuration.
 class XmlExportConfig {
+  /// Creates an [XmlExportConfig] specifying the export [path] and optional
+  /// date or Z-report number range filter for Command 128.
+  const XmlExportConfig({
+    required this.path,
+    this.startDate,
+    this.endDate,
+    this.startZNumber,
+    this.endZNumber,
+    this.includeDetails = true,
+  });
+
   /// Export path.
   final String path;
 
@@ -209,19 +228,9 @@ class XmlExportConfig {
   /// Include receipt details.
   final bool includeDetails;
 
-  const XmlExportConfig({
-    required this.path,
-    this.startDate,
-    this.endDate,
-    this.startZNumber,
-    this.endZNumber,
-    this.includeDetails = true,
-  });
-
   /// Generate command data for export (Command 128).
   String toCommandData() {
-    final parts = <String>[];
-    parts.add(path);
+    final parts = <String>[path];
 
     if (startDate != null) {
       parts.add(_formatDate(startDate!));
@@ -237,7 +246,7 @@ class XmlExportConfig {
 
     parts.add(includeDetails ? '1' : '0');
 
-    return parts.join('\t') + '\t';
+    return '${parts.join('\t')}\t';
   }
 
   String _formatDate(DateTime date) {
@@ -247,6 +256,14 @@ class XmlExportConfig {
 
 /// XML export result.
 class XmlExportResult {
+  /// Creates an [XmlExportResult] with the outcome of an XML journal export operation.
+  const XmlExportResult({
+    this.success = false,
+    this.filePath = '',
+    this.recordsExported = 0,
+    this.errorMessage = '',
+  });
+
   /// Export was successful.
   final bool success;
 
@@ -258,13 +275,6 @@ class XmlExportResult {
 
   /// Error message if failed.
   final String errorMessage;
-
-  const XmlExportResult({
-    this.success = false,
-    this.filePath = '',
-    this.recordsExported = 0,
-    this.errorMessage = '',
-  });
 
   @override
   String toString() =>
