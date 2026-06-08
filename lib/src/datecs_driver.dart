@@ -4,6 +4,16 @@ import 'models/models.dart';
 
 /// Response from Datecs printer - fully parsed.
 class DatecsResponse {
+  /// Main constructor with automatic error parsing.
+  DatecsResponse({
+    required this.errorCode,
+    required this.deviceAnswer,
+    required this.success,
+    this.printerStatus,
+  }) {
+    error = DatecsErrorCode.fromCode(errorCode);
+  }
+
   /// Numeric error code (0 = success).
   final int errorCode;
 
@@ -18,16 +28,6 @@ class DatecsResponse {
 
   /// Printer status (parsed from status bytes).
   final PrinterStatus? printerStatus;
-
-  /// Main constructor with automatic error parsing.
-  DatecsResponse({
-    required this.errorCode,
-    required this.deviceAnswer,
-    required this.success,
-    this.printerStatus,
-  }) {
-    error = DatecsErrorCode.fromCode(errorCode);
-  }
 
   /// True if there is an error.
   bool get hasError => errorCode != 0;

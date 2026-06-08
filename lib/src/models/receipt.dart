@@ -1,4 +1,5 @@
 /// Models for fiscal and non-fiscal receipt operations.
+library;
 
 /// Receipt type.
 enum ReceiptType {
@@ -14,8 +15,11 @@ enum ReceiptType {
   /// Non-fiscal receipt.
   nonFiscal(0);
 
-  final int code;
+  /// Creates a [ReceiptType] with the given printer protocol [code].
   const ReceiptType(this.code);
+
+  /// Printer protocol code identifying the receipt type.
+  final int code;
 }
 
 /// Payment type.
@@ -50,8 +54,11 @@ enum PaymentType {
   /// Currency.
   currency(9);
 
-  final int code;
+  /// Creates a [PaymentType] with the given printer protocol [code].
   const PaymentType(this.code);
+
+  /// Printer protocol code identifying the payment method.
+  final int code;
 }
 
 /// Discount/surcharge type.
@@ -71,8 +78,11 @@ enum DiscountType {
   /// Value discount.
   discountValue(4);
 
-  final int code;
+  /// Creates a [DiscountType] with the given printer protocol [code].
   const DiscountType(this.code);
+
+  /// Printer protocol code identifying the discount/surcharge type.
+  final int code;
 }
 
 /// VAT groups (tax groups).
@@ -101,13 +111,30 @@ enum TaxGroup {
   /// Group H.
   h(8, 0.0);
 
-  final int code;
-  final double rate;
+  /// Creates a [TaxGroup] with the given printer protocol [code] and VAT [rate].
   const TaxGroup(this.code, this.rate);
+
+  /// Printer protocol code identifying the VAT group.
+  final int code;
+
+  /// VAT rate as a percentage (e.g. 19.0 for 19%).
+  final double rate;
 }
 
 /// Represents a sale item.
 class SaleItem {
+  /// Creates a [SaleItem] with the given product details and optional discount.
+  const SaleItem({
+    required this.name,
+    this.taxGroup = TaxGroup.b,
+    required this.price,
+    this.quantity = 1.0,
+    this.discountType = DiscountType.none,
+    this.discountValue = 0.0,
+    this.department = 1,
+    this.unit = 'pcs',
+  });
+
   /// Product name.
   final String name;
 
@@ -132,20 +159,9 @@ class SaleItem {
   /// Unit of measure.
   final String unit;
 
-  const SaleItem({
-    required this.name,
-    this.taxGroup = TaxGroup.b,
-    required this.price,
-    this.quantity = 1.0,
-    this.discountType = DiscountType.none,
-    this.discountValue = 0.0,
-    this.department = 1,
-    this.unit = 'pcs',
-  });
-
   /// Calculate total value of item.
   double get total {
-    double baseTotal = price * quantity;
+    final baseTotal = price * quantity;
     switch (discountType) {
       case DiscountType.none:
         return baseTotal;
@@ -171,16 +187,17 @@ class SaleItem {
 
 /// Represents a payment.
 class Payment {
+  /// Creates a [Payment] with the given [type] and optional [amount].
+  const Payment({
+    required this.type,
+    this.amount,
+  });
+
   /// Payment type.
   final PaymentType type;
 
   /// Amount paid (null for exact amount).
   final double? amount;
-
-  const Payment({
-    required this.type,
-    this.amount,
-  });
 
   /// Generate data string for command 53.
   String toCommandData() {
@@ -194,6 +211,13 @@ class Payment {
 
 /// Operator information.
 class OperatorInfo {
+  /// Creates an [OperatorInfo] with optional operator credentials and till number.
+  const OperatorInfo({
+    this.code = '1',
+    this.password = '0001',
+    this.tillNumber = 1,
+  });
+
   /// Operator code.
   final String code;
 
@@ -202,12 +226,6 @@ class OperatorInfo {
 
   /// Till number.
   final int tillNumber;
-
-  const OperatorInfo({
-    this.code = '1',
-    this.password = '0001',
-    this.tillNumber = 1,
-  });
 
   @override
   String toString() => 'OperatorInfo(code: $code, till: $tillNumber)';

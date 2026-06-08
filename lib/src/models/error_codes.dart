@@ -1,5 +1,6 @@
 /// Error codes for Datecs SK1-21 fiscal printer.
 /// Based on FP_Protocol_EN.pdf and ErrorCodes documentation.
+library;
 
 /// Datecs printer error codes enumeration.
 enum DatecsErrorCode {
@@ -218,13 +219,13 @@ enum DatecsErrorCode {
   /// Unknown error (shows raw code).
   unknown(-999999, 'Unknown error');
 
+  const DatecsErrorCode(this.code, this.description);
+
   /// The numeric error code.
   final int code;
 
   /// Human-readable description.
   final String description;
-
-  const DatecsErrorCode(this.code, this.description);
 
   /// Get error code from numeric value.
   static DatecsErrorCode fromCode(int code) {

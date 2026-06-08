@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-06-08
+
+### Changed
+- **License changed from MIT to BSD-3-Clause** (ICE Felix house standard).
+- Corrected package metadata: `repository`, `issue_tracker` and `documentation`
+  now point to the canonical `ICE-Felix/sk1_21_dart` repository; shortened the
+  package description to meet pub.dev's 180-character limit.
+
+### Improved
+- Added complete API documentation (`///`) for all public members across the
+  model classes (status, receipt, journal, fiscal memory, reports, department,
+  config, PLU, operator data).
+- Resolved all 152 static-analysis lints — `dart analyze` is now clean
+  (pub.dev static-analysis score 50/50).
+
 ## [0.1.0] - 2024-01-18
 
 ### Added

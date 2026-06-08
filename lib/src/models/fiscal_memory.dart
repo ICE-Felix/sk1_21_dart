@@ -1,38 +1,10 @@
 /// Fiscal memory models for Datecs SK1-21.
 /// Based on FP_Protocol_EN.pdf - Commands 64, 68, 86, 89, 94, 95, 116.
+library;
 
 /// Fiscal memory record (Z-report data).
 class FiscalMemoryRecord {
-  /// Z-report number (1-2500).
-  final int zReportNumber;
-
-  /// Date of the Z-report.
-  final DateTime date;
-
-  /// Total sales for tax group A.
-  final double totalA;
-
-  /// Total sales for tax group B.
-  final double totalB;
-
-  /// Total sales for tax group C.
-  final double totalC;
-
-  /// Total sales for tax group D.
-  final double totalD;
-
-  /// Total sales for tax groups E-H.
-  final double totalEH;
-
-  /// Grand total sales.
-  final double grandTotal;
-
-  /// Total VAT collected.
-  final double totalVat;
-
-  /// Number of receipts.
-  final int receiptsCount;
-
+  /// Creates a fiscal memory record with the given Z-report totals and date.
   const FiscalMemoryRecord({
     required this.zReportNumber,
     required this.date,
@@ -78,6 +50,36 @@ class FiscalMemoryRecord {
     );
   }
 
+  /// Z-report number (1-2500).
+  final int zReportNumber;
+
+  /// Date of the Z-report.
+  final DateTime date;
+
+  /// Total sales for tax group A.
+  final double totalA;
+
+  /// Total sales for tax group B.
+  final double totalB;
+
+  /// Total sales for tax group C.
+  final double totalC;
+
+  /// Total sales for tax group D.
+  final double totalD;
+
+  /// Total sales for tax groups E-H.
+  final double totalEH;
+
+  /// Grand total sales.
+  final double grandTotal;
+
+  /// Total VAT collected.
+  final double totalVat;
+
+  /// Number of receipts.
+  final int receiptsCount;
+
   @override
   String toString() =>
       'FiscalMemoryRecord(Z#$zReportNumber, date: ${date.toIso8601String().substring(0, 10)}, total: $grandTotal)';
@@ -85,24 +87,7 @@ class FiscalMemoryRecord {
 
 /// Last fiscal entry information (Command 64 response).
 class LastFiscalEntryInfo {
-  /// Last Z-report number.
-  final int lastZReportNumber;
-
-  /// Last Z-report date.
-  final DateTime? lastZReportDate;
-
-  /// Total receipts count since last Z.
-  final int receiptsSinceLastZ;
-
-  /// Sales total since last Z.
-  final double salesTotalSinceLastZ;
-
-  /// Date of last receipt.
-  final DateTime? lastReceiptDate;
-
-  /// Last receipt number.
-  final int lastReceiptNumber;
-
+  /// Creates a [LastFiscalEntryInfo] with the given Z-report and receipt summary fields.
   const LastFiscalEntryInfo({
     this.lastZReportNumber = 0,
     this.lastZReportDate,
@@ -136,6 +121,24 @@ class LastFiscalEntryInfo {
     );
   }
 
+  /// Last Z-report number.
+  final int lastZReportNumber;
+
+  /// Last Z-report date.
+  final DateTime? lastZReportDate;
+
+  /// Total receipts count since last Z.
+  final int receiptsSinceLastZ;
+
+  /// Sales total since last Z.
+  final double salesTotalSinceLastZ;
+
+  /// Date of last receipt.
+  final DateTime? lastReceiptDate;
+
+  /// Last receipt number.
+  final int lastReceiptNumber;
+
   static DateTime? _parseDate(String value) {
     try {
       // Format: DD-MM-YY
@@ -158,19 +161,7 @@ class LastFiscalEntryInfo {
 
 /// Remaining Z-reports information (Command 68 response).
 class RemainingZReportsInfo {
-  /// Number of remaining Z-reports in fiscal memory.
-  final int remainingZReports;
-
-  /// Total capacity.
-  final int totalCapacity;
-
-  /// Used Z-reports.
-  final int usedZReports;
-
-  /// Percentage used.
-  double get percentUsed =>
-      totalCapacity > 0 ? (usedZReports / totalCapacity) * 100 : 0.0;
-
+  /// Creates a [RemainingZReportsInfo] with capacity and usage counters.
   const RemainingZReportsInfo({
     this.remainingZReports = 0,
     this.totalCapacity = 2500,
@@ -189,6 +180,19 @@ class RemainingZReportsInfo {
     );
   }
 
+  /// Number of remaining Z-reports in fiscal memory.
+  final int remainingZReports;
+
+  /// Total capacity.
+  final int totalCapacity;
+
+  /// Used Z-reports.
+  final int usedZReports;
+
+  /// Percentage used.
+  double get percentUsed =>
+      totalCapacity > 0 ? (usedZReports / totalCapacity) * 100 : 0.0;
+
   @override
   String toString() =>
       'RemainingZReports($remainingZReports of $totalCapacity, ${percentUsed.toStringAsFixed(1)}% used)';
@@ -196,18 +200,7 @@ class RemainingZReportsInfo {
 
 /// Fiscal memory test result (Command 89 response).
 class FiscalMemoryTestResult {
-  /// Is fiscal memory OK.
-  final bool isOk;
-
-  /// Error message if any.
-  final String errorMessage;
-
-  /// Number of records in FM.
-  final int recordsCount;
-
-  /// FM checksum.
-  final String checksum;
-
+  /// Creates a [FiscalMemoryTestResult] with the given status, error, record count, and checksum.
   const FiscalMemoryTestResult({
     this.isOk = false,
     this.errorMessage = '',
@@ -227,18 +220,25 @@ class FiscalMemoryTestResult {
     );
   }
 
+  /// Is fiscal memory OK.
+  final bool isOk;
+
+  /// Error message if any.
+  final String errorMessage;
+
+  /// Number of records in FM.
+  final int recordsCount;
+
+  /// FM checksum.
+  final String checksum;
+
   @override
   String toString() => 'FiscalMemoryTest(ok: $isOk, records: $recordsCount)';
 }
 
 /// Date of last fiscal record (Command 86 response).
 class LastFiscalRecordDate {
-  /// Date of the last fiscal record.
-  final DateTime? date;
-
-  /// Time of the last record.
-  final DateTime? time;
-
+  /// Creates a [LastFiscalRecordDate] with an optional date and time of the last fiscal record.
   const LastFiscalRecordDate({
     this.date,
     this.time,
@@ -288,6 +288,12 @@ class LastFiscalRecordDate {
     );
   }
 
+  /// Date of the last fiscal record.
+  final DateTime? date;
+
+  /// Time of the last record.
+  final DateTime? time;
+
   @override
   String toString() =>
       'LastFiscalRecordDate(${date?.toIso8601String().substring(0, 10) ?? "none"})';
@@ -295,6 +301,13 @@ class LastFiscalRecordDate {
 
 /// Fiscalization information.
 class FiscalizationInfo {
+  /// Creates a [FiscalizationInfo] with the printer's tax number, fiscal serial number, and fiscalization date.
+  const FiscalizationInfo({
+    this.taxNumber = '',
+    this.fiscalSerialNumber = '',
+    this.fiscalizationDate,
+  });
+
   /// Tax number (CUI/CIF).
   final String taxNumber;
 
@@ -303,12 +316,6 @@ class FiscalizationInfo {
 
   /// Fiscalization date.
   final DateTime? fiscalizationDate;
-
-  const FiscalizationInfo({
-    this.taxNumber = '',
-    this.fiscalSerialNumber = '',
-    this.fiscalizationDate,
-  });
 
   @override
   String toString() =>

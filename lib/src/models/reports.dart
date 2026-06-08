@@ -1,4 +1,5 @@
 /// Models for Datecs reports.
+library;
 
 /// Daily report type.
 enum DailyReportType {
@@ -17,12 +18,31 @@ enum DailyReportType {
   /// Item groups report.
   itemGroupsReport('G');
 
-  final String code;
+  /// Creates a [DailyReportType] with the given printer [code] character.
   const DailyReportType(this.code);
+
+  /// Single-character command code sent to the printer to request this report type.
+  final String code;
 }
 
 /// Result of a Z or X report.
 class DailyReportResult {
+  /// Creates a [DailyReportResult] with the given fiscal totals.
+  ///
+  /// [reportNumber] is mandatory; all VAT-group totals default to 0.0.
+  const DailyReportResult({
+    required this.reportNumber,
+    this.totalA = 0.0,
+    this.totalB = 0.0,
+    this.totalC = 0.0,
+    this.totalD = 0.0,
+    this.totalE = 0.0,
+    this.totalF = 0.0,
+    this.totalExempt = 0.0,
+    this.totalSimplifiedInvoice = 0.0,
+    this.vatSimplifiedInvoice = 0.0,
+  });
+
   /// Z report number (1-2500).
   final int reportNumber;
 
@@ -53,25 +73,13 @@ class DailyReportResult {
   /// VAT simplified invoices.
   final double vatSimplifiedInvoice;
 
-  const DailyReportResult({
-    required this.reportNumber,
-    this.totalA = 0.0,
-    this.totalB = 0.0,
-    this.totalC = 0.0,
-    this.totalD = 0.0,
-    this.totalE = 0.0,
-    this.totalF = 0.0,
-    this.totalExempt = 0.0,
-    this.totalSimplifiedInvoice = 0.0,
-    this.vatSimplifiedInvoice = 0.0,
-  });
-
   /// Calculate grand total.
   double get grandTotal =>
       totalA + totalB + totalC + totalD + totalE + totalF + totalExempt;
 
   @override
-  String toString() => '''DailyReportResult(
+  String toString() => '''
+DailyReportResult(
   reportNumber: $reportNumber,
   grandTotal: $grandTotal,
   totalA: $totalA, totalB: $totalB, totalC: $totalC, totalD: $totalD

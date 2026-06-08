@@ -1,38 +1,11 @@
 /// Operator data models for Datecs SK1-21.
 /// Based on FP_Protocol_EN.pdf - Commands 101, 105, 112.
+library;
 
 /// Extended operator information with sales statistics.
 class OperatorData {
-  /// Operator number (1-30).
-  final int number;
-
-  /// Operator name.
-  final String name;
-
-  /// Operator password.
-  final String password;
-
-  /// Total sales amount.
-  final double salesTotal;
-
-  /// Total number of receipts.
-  final int receiptsCount;
-
-  /// Total discounts given.
-  final double discountsTotal;
-
-  /// Total surcharges applied.
-  final double surchargesTotal;
-
-  /// Total VAT collected.
-  final double vatTotal;
-
-  /// Number of voided receipts.
-  final int voidedReceipts;
-
-  /// Last sale date/time.
-  final DateTime? lastSaleDate;
-
+  /// Creates an [OperatorData] instance with the given operator number and
+  /// optional name, password, and accumulated sales statistics.
   const OperatorData({
     required this.number,
     this.name = '',
@@ -71,6 +44,36 @@ class OperatorData {
     );
   }
 
+  /// Operator number (1-30).
+  final int number;
+
+  /// Operator name.
+  final String name;
+
+  /// Operator password.
+  final String password;
+
+  /// Total sales amount.
+  final double salesTotal;
+
+  /// Total number of receipts.
+  final int receiptsCount;
+
+  /// Total discounts given.
+  final double discountsTotal;
+
+  /// Total surcharges applied.
+  final double surchargesTotal;
+
+  /// Total VAT collected.
+  final double vatTotal;
+
+  /// Number of voided receipts.
+  final int voidedReceipts;
+
+  /// Last sale date/time.
+  final DateTime? lastSaleDate;
+
   /// Net sales (total - discounts + surcharges).
   double get netSales => salesTotal - discountsTotal + surchargesTotal;
 
@@ -85,6 +88,14 @@ class OperatorData {
 
 /// Operator password change request.
 class OperatorPasswordChange {
+  /// Creates an [OperatorPasswordChange] request for the specified operator,
+  /// supplying the current [oldPassword] and the replacement [newPassword].
+  const OperatorPasswordChange({
+    required this.operatorNumber,
+    required this.oldPassword,
+    required this.newPassword,
+  });
+
   /// Operator number (1-30).
   final int operatorNumber;
 
@@ -94,12 +105,6 @@ class OperatorPasswordChange {
   /// New password.
   final String newPassword;
 
-  const OperatorPasswordChange({
-    required this.operatorNumber,
-    required this.oldPassword,
-    required this.newPassword,
-  });
-
   /// Generate command data for password change (Command 101).
   String toCommandData() {
     return '$operatorNumber\t$oldPassword\t$newPassword\t';
@@ -108,6 +113,14 @@ class OperatorPasswordChange {
 
 /// Operators report summary (Command 105).
 class OperatorsReportSummary {
+  /// Creates an [OperatorsReportSummary] aggregating per-operator statistics
+  /// returned by Command 105, with the combined [grandTotal] and [totalReceipts].
+  const OperatorsReportSummary({
+    this.operators = const [],
+    this.grandTotal = 0.0,
+    this.totalReceipts = 0,
+  });
+
   /// List of operator statistics.
   final List<OperatorData> operators;
 
@@ -116,12 +129,6 @@ class OperatorsReportSummary {
 
   /// Total receipts count.
   final int totalReceipts;
-
-  const OperatorsReportSummary({
-    this.operators = const [],
-    this.grandTotal = 0.0,
-    this.totalReceipts = 0,
-  });
 
   @override
   String toString() =>
