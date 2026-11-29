@@ -3,7 +3,7 @@ description: >-
   Complete Dart SDK for the Datecs SK1-21 fiscal thermal printer: fiscal
   receipts, reports, PLU items, VAT, electronic journal, fiscal memory and
   display via DUDE COM on Windows.
-version: 0.2.0
+version: 0.2.1
 repository: https://github.com/ICE-Felix/sk1_21_dart
 issue_tracker: https://github.com/ICE-Felix/sk1_21_dart/issues
 documentation: https://github.com/ICE-Felix/sk1_21_dart#readme

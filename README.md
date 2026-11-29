@@ -5,6 +5,19 @@
 
 Complete Dart SDK for **Datecs SK1-21** fiscal thermal printer. Supports fiscal receipts, reports, PLU items, VAT rates, electronic journal, fiscal memory, and display control.
 
+> [!WARNING]
+> **Not validated for production fiscal use.** A review of this package against
+> the vendor protocol documentation found command layouts and response parsers
+> that differ from it. Affected areas include sale registration, PLU
+> programming and sales, reports, numeric formatting, status bits, VAT group
+> mapping and error codes. These differences have not yet been verified or
+> fixed on a physical SK1-21.
+>
+> Fiscal printers write to fiscal memory, and those writes cannot be undone.
+> Test every operation you rely on with a device in training or test mode
+> before issuing real receipts. See the
+> [issue tracker](https://github.com/ICE-Felix/sk1_21_dart/issues) for status.
+
 ## Features
 
 - ✅ **Fiscal Receipts** - Full fiscal receipt workflow with sales, discounts, payments
@@ -30,7 +43,7 @@ Complete Dart SDK for **Datecs SK1-21** fiscal thermal printer. Supports fiscal 
 
 ```yaml
 dependencies:
-  datecs_sk1_21: ^0.1.0
+  datecs_sk1_21: ^0.2.1
 ```
 
 Or for local development:

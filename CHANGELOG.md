@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-11-29
+
+### Documentation
+- Added a README warning: the package is not validated for production fiscal
+  use. A review against the vendor protocol documentation found command
+  layouts and response parsers that differ from it; they have not yet been
+  verified or fixed on a physical SK1-21.
+- Corrected the version constraint in the README installation snippet.
+
+No code changes in this release.
+
 ## [0.2.0] - 2026-06-08
 
 ### Changed
